@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APRODMAYO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* 1. CONFIGURACIÓN BÁSICA Y VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8b2683;    /* Color púrpura principal */
+            --secondary-color: #229e1d;   /* Color verde vibrante */
+            --accent-color: #e8f5e8;      /* Verde claro para acentos */
+            --purple-light: #c487be;      /* Púrpura claro */
+            --text-color: #2c2c2c;        /* Color para texto principal */
+            --light-bg: #f8fef8;          /* Fondo claro con tinte verde */
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* 2. BARRA DE NAVEGACIÓN */
+        nav {
+            background-color: var(--primary-color);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            padding: 0.8rem 0.8rem;
+            border-radius: 8px;
+            position: relative;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-align: center;
+            flex: 1;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+            background: rgba(34, 158, 29, 0.1);
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        /* 3. ESTRUCTURA DE SECCIONES */
+        section {
+            padding: 6rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        /* 3.1. SECCIÓN QUIÉNES SOMOS - DISEÑO MODERNO */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+        }
+
+        .about-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(139, 38, 131, 0.08));
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(34, 158, 29, 0.4);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 15px 40px rgba(139, 38, 131, 0.15);
+            flex: 1;
+            min-width: 320px;
+            max-width: 380px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.3),
+                rgba(255, 105, 180, 0.3),
+                rgba(155, 47, 119, 0.3), 
+                transparent);
+            transition: left 1s ease-in-out;
+        }
+
+        .about-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(244, 194, 230, 0.1), transparent);
+            animation: rotate 8s linear infinite;
+            z-index: -1;
+        }
+
+        .about-card:hover::before {
+            left: 100%;
+        }
+
+        .about-card:hover {
+            transform: translateY(-15px) scale(1.05) rotate(-1deg);
+            box-shadow: 0 25px 60px rgba(139, 38, 131, 0.3);
+            border-color: rgba(34, 158, 29, 0.7);
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25), 
+                rgba(139, 38, 131, 0.15),
+                rgba(34, 158, 29, 0.08));
+        }
+
+        .main-card {
+            flex: 2;
+            min-width: 100%;
+            background: linear-gradient(135deg, 
+                rgba(155, 47, 119, 0.15), 
+                rgba(244, 194, 230, 0.15),
+                rgba(255, 215, 0, 0.05));
+            border: 2px solid rgba(155, 47, 119, 0.4);
+        }
+
+        .card-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                var(--primary-color), 
+                var(--secondary-color), 
+                var(--purple-light),
+                #2ecc71);
+            background-size: 400% 400%;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(139, 38, 131, 0.4);
+            animation: gradientShift 4s ease infinite;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card-icon::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, var(--primary-color));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        .card-icon i {
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            z-index: 2;
+        }
+
+        .about-card h3 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            letter-spacing: 0.8px;
+            text-shadow: 0 2px 4px rgba(139, 38, 131, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .about-card p {
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: center;
+            font-weight: 400;
+            font-family: 'Inter', 'Poppins', sans-serif;
+            margin: 0 auto;
+            letter-spacing: 0.4px;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover h3 {
+            color: #2c3e50;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transform: scale(1.05);
+            font-weight: 800;
+        }
+
+        .about-card:hover p {
+            color: #34495e;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Animaciones tecnológicas vibrantes */
+        .pulse-animation {
+            animation: colorfulPulse 2s infinite;
+        }
+
+        .rotate-animation {
+            animation: bouncyRotate 3s ease-in-out infinite;
+        }
+
+        .glow-animation {
+            animation: rainbowGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px); 
+            }
+            50% { 
+                transform: translateY(-10px); 
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes colorfulPulse {
+            0% { 
+                transform: scale(1);
+                filter: hue-rotate(0deg);
+            }
+            50% { 
+                transform: scale(1.15);
+                filter: hue-rotate(180deg);
+            }
+            100% { 
+                transform: scale(1);
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        @keyframes bouncyRotate {
+            0% { 
+                transform: rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: rotate(90deg) scale(1.1); 
+            }
+            50% { 
+                transform: rotate(180deg) scale(1); 
+            }
+            75% { 
+                transform: rotate(270deg) scale(1.1); 
+            }
+            100% { 
+                transform: rotate(360deg) scale(1); 
+            }
+        }
+
+        @keyframes rainbowGlow {
+            0% { 
+                filter: drop-shadow(0 0 10px #ff6b6b) hue-rotate(0deg);
+                transform: scale(1);
+            }
+            25% { 
+                filter: drop-shadow(0 0 15px #4ecdc4) hue-rotate(90deg);
+                transform: scale(1.05);
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px #45b7d1) hue-rotate(180deg);
+                transform: scale(1.1);
+            }
+            75% { 
+                filter: drop-shadow(0 0 15px #ffd93d) hue-rotate(270deg);
+                transform: scale(1.05);
+            }
+            100% { 
+                filter: drop-shadow(0 0 10px var(--primary-color)) hue-rotate(360deg);
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animaciones específicas para "Cómo lo Hacemos" */
+        .wave-animation {
+            animation: wave 2.5s ease-in-out infinite;
+        }
+
+        .shake-animation {
+            animation: shake 2s ease-in-out infinite;
+        }
+
+        .bounce-animation {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+            }
+            33% { 
+                transform: translateY(-8px) rotate(0.5deg); 
+            }
+            66% { 
+                transform: translateY(-4px) rotate(-0.5deg); 
+            }
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes wave {
+            0%, 100% { 
+                transform: rotate(-5deg) scale(1); 
+            }
+            25% { 
+                transform: rotate(5deg) scale(1.1); 
+            }
+            50% { 
+                transform: rotate(-5deg) scale(1.05); 
+            }
+            75% { 
+                transform: rotate(5deg) scale(1.1); 
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { 
+                transform: translateX(0) scale(1); 
+            }
+            10% { 
+                transform: translateX(-2px) scale(1.05); 
+            }
+            20% { 
+                transform: translateX(2px) scale(1.1); 
+            }
+            30% { 
+                transform: translateX(-2px) scale(1.05); 
+            }
+            40% { 
+                transform: translateX(2px) scale(1.1); 
+            }
+            50% { 
+                transform: translateX(0) scale(1.05); 
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+            }
+            25% { 
+                transform: translateY(-8px) scale(1.1); 
+            }
+            50% { 
+                transform: translateY(-4px) scale(1.05); 
+            }
+            75% { 
+                transform: translateY(-8px) scale(1.1); 
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            }
+            50% { 
+                transform: scale(1.1); 
+                box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+            }
+        }
+
+        /* Animaciones específicas para Misión y Visión */
+        .compass-animation {
+            animation: compassSpin 4s ease-in-out infinite;
+        }
+
+        .vision-animation {
+            animation: blink 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { 
+                transform: scale(1) translateY(0px); 
+            }
+            50% { 
+                transform: scale(1.02) translateY(-5px); 
+            }
+        }
+
+        @keyframes compassSpin {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: rotate(90deg) scale(1.1); 
+            }
+            50% { 
+                transform: rotate(180deg) scale(1.05); 
+            }
+            75% { 
+                transform: rotate(270deg) scale(1.1); 
+            }
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+            95% { 
+                transform: scale(1.1); 
+                opacity: 0.7; 
+            }
+        }
+
+        /* Animaciones específicas para Objetivos */
+        .balance-animation {
+            animation: balance 3s ease-in-out infinite;
+        }
+
+        .heartbeat-animation {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .growth-animation {
+            animation: growth 2.5s ease-in-out infinite;
+        }
+
+        .work-animation {
+            animation: work 3s ease-in-out infinite;
+        }
+
+        @keyframes slideInUp {
+            0%, 100% { 
+                transform: translateY(0px) scale(1); 
+            }
+            50% { 
+                transform: translateY(-8px) scale(1.02); 
+            }
+        }
+
+        @keyframes balance {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: rotate(-10deg) scale(1.05); 
+            }
+            75% { 
+                transform: rotate(10deg) scale(1.05); 
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1); 
+            }
+            25% { 
+                transform: scale(1.15); 
+            }
+            50% { 
+                transform: scale(1.05); 
+            }
+            75% { 
+                transform: scale(1.15); 
+            }
+        }
+
+        @keyframes growth {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg); 
+            }
+            50% { 
+                transform: scale(1.1) rotate(5deg); 
+            }
+        }
+
+        @keyframes work {
+            0%, 100% { 
+                transform: translateX(0px) scale(1); 
+            }
+            25% { 
+                transform: translateX(-3px) scale(1.05); 
+            }
+            75% { 
+                transform: translateX(3px) scale(1.05); 
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 3rem;
+            font-family: 'Playfair Display', 'Montserrat', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 8px rgba(139, 38, 131, 0.2);
+            position: relative;
+        }
+
+        h1::after, h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            text-align: justify;
+            font-size: 1.1rem;
+            font-family: 'Inter', 'Poppins', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            color: var(--text-color);
+        }
+
+        /* 4. SLIDER PRINCIPAL (CORREGIDO) */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+            background: var(--light-bg);
+        }
+
+        .slider-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 400%; /* 4 imágenes = 400% */
+            height: 100%;
+            display: flex;
+            /* Animación del slider: 20 segundos por ciclo completo */
+            animation: slide 20s ease infinite;
+        }
+
+        .slide {
+            width: 25%; /* Cada imagen ocupa 25% del total (100%/4) */
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(0.85);
+            background-color: var(--light-bg);
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Animación del slider con tiempos optimizados:
+           - Cada imagen se muestra durante 4.5 segundos
+           - La transición entre imágenes dura 0.5 segundos
+           - Ciclo completo: 20 segundos */
+        @keyframes slide {
+            0%   { transform: translateX(0); }       /* Primera imagen */
+            22%  { transform: translateX(0); }       /* Mantiene primera imagen */
+            25%  { transform: translateX(-25%); }    /* Transición a segunda */
+            47%  { transform: translateX(-25%); }    /* Mantiene segunda imagen */
+            50%  { transform: translateX(-50%); }    /* Transición a tercera */
+            72%  { transform: translateX(-50%); }    /* Mantiene tercera imagen */
+            75%  { transform: translateX(-75%); }    /* Transición a cuarta */
+            97%  { transform: translateX(-75%); }    /* Mantiene cuarta imagen */
+            100% { transform: translateX(-100%); }   /* Vuelve al inicio */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            color: white !important;
+            text-align: center;
+            padding: 2rem;
+            backdrop-filter: blur(0px) saturate(1.1);
+        }
+        
+        .hero-content p {
+            color: white !important;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', 'Montserrat', serif;
+            font-weight: 900;
+            text-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            color: white !important;
+        }
+
+        /* 5. SECCIÓN DE VALORES */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(139, 38, 131, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid rgba(139, 38, 131, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--primary-color), var(--secondary-color));
+            background-size: 400% 400%;
+            border-radius: 22px;
+            z-index: -1;
+            animation: gradientBorder 3s ease infinite;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 38, 131, 0.25);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .value-card:hover::before {
+            opacity: 1;
+        }
+
+        .value-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            color: var(--primary-color);
+        }
+
+        .value-card:hover h3 {
+            color: white;
+        }
+
+        .value-description {
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            text-align: center;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.5;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .value-card:hover .value-description {
+            opacity: 1;
+        }
+
+        .value-card:hover h3 {
+            opacity: 0;
+        }
+
+        /* 5.5. SECCIÓN CÓMO LO HACEMOS - DISEÑO VIBRANTE */
+        .how-we-do-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            max-width: 1400px;
+        }
+
+        .how-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.2), 
+                rgba(139, 38, 131, 0.1),
+                rgba(34, 158, 29, 0.05));
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(139, 38, 131, 0.5);
+            border-radius: 30px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 20px 50px rgba(139, 38, 131, 0.2);
+            flex: 1;
+            min-width: 350px;
+            max-width: 400px;
+            animation: floatUp 4s ease-in-out infinite;
+        }
+
+        .how-card:nth-child(2) {
+            animation-delay: -1.3s;
+        }
+
+        .how-card:nth-child(3) {
+            animation-delay: -2.6s;
+        }
+
+        .how-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(139, 38, 131, 0.4),
+                rgba(34, 158, 29, 0.4),
+                rgba(139, 38, 131, 0.4),
+                transparent);
+            transition: left 1.2s ease-in-out;
+        }
+
+        .how-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--primary-color), var(--secondary-color), var(--primary-color), var(--secondary-color), var(--primary-color));
+            background-size: 400% 400%;
+            border-radius: 30px;
+            z-index: -1;
+            animation: gradientBorder 3s ease infinite;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .how-card:hover::before {
+            left: 100%;
+        }
+
+        .how-card:hover::after {
+            opacity: 1;
+        }
+
+        .how-card:hover {
+            transform: translateY(-20px) scale(1.05) rotate(1deg);
+            box-shadow: 0 30px 70px rgba(139, 38, 131, 0.3);
+            border-color: rgba(34, 158, 29, 0.6);
+        }
+
+        .how-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                var(--primary-color), 
+                var(--secondary-color), 
+                var(--primary-color),
+                var(--secondary-color));
+            background-size: 400% 400%;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(139, 38, 131, 0.4);
+            animation: gradientShift 3s ease infinite;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .how-icon::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            background: conic-gradient(#ff6b6b, #4ecdc4, #45b7d1, #ffd93d, #ff6b6b);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+        }
+
+        .how-icon i {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+
+        .how-content h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .how-content p {
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        .how-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s infinite;
+            border: 3px solid white;
+        }
+
+        /* 5.7. SECCIÓN MISIÓN Y VISIÓN INTEGRADA - DISEÑO VIBRANTE */
+        .mission-vision-integrated {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 3rem;
+            margin-top: 4rem;
+            max-width: 1200px;
+            padding-top: 3rem;
+            border-top: 2px solid rgba(155, 47, 119, 0.2);
+        }
+
+        .mission-card, .vision-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.15), 
+                rgba(155, 47, 119, 0.08),
+                rgba(244, 194, 230, 0.05));
+            backdrop-filter: blur(25px);
+            border: 4px solid rgba(139, 38, 131, 0.4);
+            border-radius: 35px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 25px 60px rgba(155, 47, 119, 0.2);
+            flex: 1;
+            min-width: 450px;
+            animation: breathe 5s ease-in-out infinite;
+            text-align: center;
+        }
+
+        .mission-card {
+            animation-delay: 0s;
+        }
+
+        .vision-card {
+            animation-delay: -2.5s;
+        }
+
+        .mission-card::before, .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 150%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 215, 0, 0.3),
+                transparent);
+            transition: left 1.5s ease-in-out;
+        }
+
+        .mission-card:hover::before, .vision-card:hover::before {
+            left: 150%;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-25px) scale(1.03);
+            box-shadow: 0 35px 80px rgba(155, 47, 119, 0.4);
+            border-color: rgba(255, 215, 0, 0.7);
+        }
+
+        .mv-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                var(--primary-color), 
+                var(--secondary-color), 
+                var(--primary-color),
+                var(--secondary-color),
+                var(--primary-color));
+            background-size: 400% 400%;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(139, 38, 131, 0.5);
+            animation: gradientShift 4s ease infinite;
+            border: 5px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .mv-icon::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            background: conic-gradient(var(--primary-color), var(--secondary-color), var(--primary-color), var(--secondary-color), var(--primary-color));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 5s linear infinite;
+        }
+
+        .mv-icon i {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+
+        .mv-content h3 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            font-family: 'Poppins', 'Roboto', 'Segoe UI', Arial, sans-serif;
+            letter-spacing: 0.8px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .mv-content p {
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 1.15rem;
+            margin-bottom: 1.2rem;
+            text-align: center;
+            font-weight: 400;
+            font-family: 'Poppins', 'Roboto', 'Segoe UI', Arial, sans-serif;
+            letter-spacing: 0.4px;
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover .mv-content h3,
+        .vision-card:hover .mv-content h3 {
+            color: #2c3e50;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transform: scale(1.05);
+            font-weight: 800;
+        }
+
+        .mission-card:hover .mv-content p,
+        .vision-card:hover .mv-content p {
+            color: #34495e;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        /* 5.8. SECCIÓN OBJETIVOS - DISEÑO VIBRANTE */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            max-width: 1400px;
+            justify-items: center;
+            place-items: center;
+        }
+
+        .objective-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.12), 
+                rgba(139, 38, 131, 0.08),
+                rgba(34, 158, 29, 0.04));
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(139, 38, 131, 0.5);
+            border-radius: 25px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 15px 45px rgba(139, 38, 131, 0.2);
+            animation: slideInUp 3s ease-in-out infinite;
+            text-align: center;
+        }
+
+        .objective-card:nth-child(1) { animation-delay: 0s; }
+        .objective-card:nth-child(2) { animation-delay: -0.75s; }
+        .objective-card:nth-child(3) { animation-delay: -1.5s; }
+        .objective-card:nth-child(4) { animation-delay: -2.25s; }
+
+        .objective-card::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, 
+                var(--primary-color), var(--secondary-color), var(--primary-color), var(--secondary-color), var(--primary-color));
+            background-size: 400% 400%;
+            border-radius: 25px;
+            z-index: -1;
+            animation: gradientBorder 4s ease infinite;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .objective-card:hover::after {
+            opacity: 1;
+        }
+
+        .objective-card:hover {
+            transform: translateY(-15px) scale(1.05) rotate(-0.5deg);
+            box-shadow: 0 25px 65px rgba(139, 38, 131, 0.3);
+            border-color: rgba(34, 158, 29, 0.6);
+        }
+
+        .obj-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                var(--primary-color), 
+                var(--secondary-color), 
+                var(--primary-color),
+                var(--secondary-color));
+            background-size: 300% 300%;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 12px 35px rgba(64, 224, 208, 0.4);
+            animation: gradientShift 3s ease infinite;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .obj-icon i {
+            font-size: 2rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+            z-index: 2;
+        }
+
+        .obj-content h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .obj-content p {
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        .obj-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        /* 6. SECCIÓN DE PROYECTOS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 38, 131, 0.15);
+            transition: all 0.4s ease;
+            border: 3px solid rgba(139, 38, 131, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 38, 131, 0.25);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .project-content p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* 7. GALERÍA DE TALLERES */
+        .talleres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+
+        .taller-item {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--light-bg);
+            box-shadow: 0 10px 25px rgba(139, 38, 131, 0.15);
+            transition: all 0.4s ease;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--primary-color)) 1;
+        }
+
+        .taller-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 38, 131, 0.25);
+            border-image: linear-gradient(135deg, var(--secondary-color), var(--primary-color), var(--secondary-color)) 1;
+        }
+
+        .taller-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.6s ease;
+            border-radius: 13px;
+        }
+        
+        .taller-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1) contrast(1.05);
+        }
+
+        .taller-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 8. SECCIÓN DEL EQUIPO */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(139, 38, 131, 0.15);
+            transition: all 0.4s ease;
+            border: 3px solid rgba(139, 38, 131, 0.2);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 38, 131, 0.25);
+            border-color: rgba(139, 38, 131, 0.3);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 420px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            transition: all 0.5s ease;
+            border: 4px solid;
+            border-image: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--primary-color)) 1;
+            position: relative;
+        }
+        
+        .team-member img::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .team-member img:hover {
+            transform: translateY(-5px) scale(1.02);
+            filter: brightness(1.1) contrast(1.1);
+            border-image: linear-gradient(45deg, var(--secondary-color), var(--primary-color), var(--secondary-color)) 1;
+            box-shadow: 0 20px 40px rgba(139, 38, 131, 0.3);
+        }
+
+        .team-member h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .team-member h4 {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .team-member p {
+            font-size: 1rem;
+            color: #555;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* 9. COMPONENTES UI */
+        .objectives-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objectives-list li {
+            background: white;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            margin-top: 1rem;
+            box-shadow: 0 8px 25px rgba(139, 38, 131, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(139, 38, 131, 0.4);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* 10. DISEÑO RESPONSIVO */
+        /* 11. PIE DE PÁGINA
+           ============== */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer-section {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem auto;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .social-item:visited {
+            color: white;
+        }
+
+        .social-item:active {
+            transform: translateY(-3px);
+        }
+
+        .qr-code {
+            width: 100%;
+            max-width: 200px;
+            aspect-ratio: 1;
+            background: white;
+            padding: 0.75rem;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            object-fit: contain;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 3px solid rgba(244,194,230,0.3);
+            margin-top: 1.5rem;
+        }
+
+        .footer-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section .contact-number {
+            font-size: 2rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .map-container {
+            width: 100%;
+            margin-top: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Estilos responsivos */
+        @media (max-width: 1200px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            .social-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .qr-code {
+                width: 150px;
+                height: 150px;
+            }
+
+            .footer-section h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-code {
+                width: 200px;
+                height: 200px;
+            }
+
+            .footer-section {
+                padding: 1rem;
+            }
+        }
+
+        .footer-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Estilos para la sección de contacto y redes sociales */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-number {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            margin: 1rem 0;
+        }
+
+        .social-qr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            justify-content: center;
+        }
+
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s ease;
+            gap: 1rem;
+        }
+
+        .qr-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .qr-image {
+            width: 150px;
+            height: 150px;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .qr-label {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin-top: 0.5rem;
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .qr-item:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .qr-item::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0 1rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: rotate(360deg);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(244,194,230,0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-phone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            margin: 1.5rem auto;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-phone:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .contact-phone i {
+            font-size: 1.1rem;
+        }
+
+        .location-text {
+            color: white;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-width: 300px;
+            margin: 0 auto 1rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin: 2rem 0 0 0;
+            padding: 2rem 1rem;
+            border-top: 1px solid rgba(244,194,230,0.3);
+            font-size: 0.9rem;
+            color: white;
+            background: rgba(0,0,0,0.3);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copyright p {
+            text-align: center;
+            margin: 0 auto 1rem auto;
+            font-weight: 500;
+            color: white;
+            width: 100%;
+            display: block;
+        }
+
+        .version-info {
+            text-align: center;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(244,194,230,0.1);
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Media queries actualizados */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: row;
+                gap: 0.5rem;
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 0 1rem;
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE/Edge */
+            }
+            
+            nav ul::-webkit-scrollbar {
+                display: none; /* Chrome/Safari */
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.6rem 0.8rem;
+                letter-spacing: 0.5px;
+                flex: none;
+                min-width: max-content;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 1fr);
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+
+            .value-card {
+                min-height: 150px;
+                padding: 2rem 1.5rem;
+            }
+
+            .value-description {
+                font-size: 0.85rem;
+            }
+
+            .about-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .about-card {
+                padding: 2rem 1.5rem;
+                min-width: 280px;
+                max-width: 350px;
+                width: 100%;
+            }
+
+            .main-card {
+                min-width: 280px;
+                max-width: 350px;
+            }
+
+            .card-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .card-icon i {
+                font-size: 1.8rem;
+            }
+
+            .how-we-do-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .how-card {
+                min-width: 300px;
+                max-width: 350px;
+                width: 100%;
+                padding: 2rem 1.5rem;
+            }
+
+            .how-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .how-icon i {
+                font-size: 2rem;
+            }
+
+            .how-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .mission-vision-integrated {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+                margin-top: 3rem;
+                padding-top: 2rem;
+            }
+
+            .mission-card, .vision-card {
+                min-width: 300px;
+                max-width: 400px;
+                width: 100%;
+                padding: 2.5rem 2rem;
+            }
+
+            .mv-icon {
+                width: 90px;
+                height: 90px;
+            }
+
+            .mv-icon i {
+                font-size: 2.5rem;
+            }
+
+            .mv-content h3 {
+                font-size: 1.7rem;
+            }
+
+            .objectives-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .objective-card {
+                max-width: 400px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .obj-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .obj-icon i {
+                font-size: 1.7rem;
+            }
+        }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                max-width: 90%;
+                gap: 2rem;
+            }
+
+            .footer-section {
+                padding: 1.5rem;
+            }
+
+            .map-container {
+                height: 200px;
+            }
+
+            .social-qr-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .qr-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .contact-number {
+                font-size: 1rem;
+                padding: 0.6rem 1rem;
+            }
+            
+            @media (max-width: 480px) {
+                .social-qr-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .qr-image {
+                    width: 180px;
+                    height: 180px;
+                }
+            }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+            <div class="brand" style="display:flex;align-items:center;gap:1rem;">
+                {% if logo %}
+                <img src="{{ url_for('static', filename=logo) }}" alt="Logo APRODMAYO" class="logo" style="height:56px;"/>
+                {% endif %}
+            </div>
+            <ul style="display:flex;list-style:none;gap:1rem;align-items:center;margin:0;padding:0;">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                <li><a href="#equipo">Nuestro Equipo</a></li>
+                <li><a href="#como-lo-hacemos">Cómo lo Hacemos</a></li>
+                <li><a href="#valores">Valores</a></li>
+                <li><a href="#objetivos">Objetivos</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sección del slider principal -->
+    <section id="inicio" class="hero">
+        <div class="slider-track">
+            {% for p in portadas %}
+            <div class="slide">
+                <img src="{{ url_for('static', filename=p) }}" alt="APRODMAYO">
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="hero-content">
+            <h1>APRODMAYO</h1>
+            <p>Por los derechos de la mujer y los integrantes del grupo familiar</p>
+            <a href="#contacto" class="btn">Únete a Nuestra Causa</a>
+        </div>
+    </section>
+
+    <section id="quienes-somos">
+        <div class="container">
+            <h2>Quiénes Somos</h2>
+            <div class="about-grid">
+                <div class="about-card main-card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart pulse-animation"></i>
+                    </div>
+                    <p>Una Organización sin fines de lucro comprometida con la defensa de los derechos de las mujeres y la erradicación de la violencia de género.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-hands-helping rotate-animation"></i>
+                    </div>
+                    <h3>Apoyo Integral</h3>
+                    <p>Trabajamos incansablemente para ofrecer apoyo integral a mujeres que han experimentado violencia de género.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt glow-animation"></i>
+                    </div>
+                    <h3>Nuestros Servicios</h3>
+                    <p>Atención psicológica, asistencia legal, refugio seguro y programas de empoderamiento para ayudar a las mujeres a reconstruir sus vidas.</p>
+                </div>
+            </div>
+            
+            <!-- Sección Misión y Visión integrada -->
+            <div class="mission-vision-integrated">
+                <div class="mission-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-compass compass-animation"></i>
+                    </div>
+                    <h3>Nuestra Misión</h3>
+                    <div class="mv-content">
+                        <p>Trabajar incansablemente para promover y proteger los derechos de las mujeres, erradicar la violencia de género, brindar atención psicosocial integral y fomentar el empoderamiento de las mujeres en todas las etapas de la vida.</p>
+                        <p>Construir una sociedad justa e igualitaria a través de acciones que conlleven a transformaciones políticas, económicas, sociales y culturales, mejorando la calidad de vida de las familias.</p>
+                    </div>
+                </div>
+                
+                <div class="vision-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye vision-animation"></i>
+                    </div>
+                    <h3>Nuestra Visión</h3>
+                    <div class="mv-content">
+                        <p>Aspiramos a ser líderes en la defensa de los derechos de las mujeres, contribuyendo a la creación de un mundo donde todas gocen de igualdad de oportunidades, respeto y participación plena.</p>
+                        <p>Visualizamos una sociedad donde la violencia de género sea cosa del pasado, y donde las mujeres sean agentes activos de cambio y desarrollo de comunidades inclusivas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipo">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.8rem; text-align: center; color: var(--primary-color); margin-bottom: 3rem; letter-spacing: 2px;">Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/JULIA (MIENBRO HONORARIO).jpg') }}" alt="Dra. Julia Marina Yon Haro">
+                    <h3>Dra. Julia Marina Yon Haro</h3>
+                    <h4>Economista - Miembro Honorario</h4>
+                    <p>Altruista de corazón, ejemplo de integridad, defensora de los derechos humanos e inspiración de este proyecto. Egresada de la facultad de ciencias económicas de la universidad nacional de Trujillo, catedrática, con doctorado en la universidad de la Sorbona Paris-Francia, progenitora del presidente de la asociación APRODMAYO.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/OSCAR (PRESIDENTE).jpeg') }}" alt="Oscar Tercero Cardenas Yon">
+                    <h3>Oscar Tercero Cardenas Yon</h3>
+                    <h4>Presidente</h4>
+                    <p>Presidente y fundador de la asociación APRODMAYO, administrador de profesión, defensor de los derechos humanos, altruista.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/Winnye (VICEPRESIDENTA).jpg') }}" alt="Lic. Winnye N. Bernard Canales">
+                    <h3>Lic. Winnye N. Bernard Canales</h3>
+                    <h4>Vicepresidenta</h4>
+                    <p>Experta en Cooperación Internacional, Derechos Humanos y Cooperación Humanitaria. Licenciada en Diplomacia y Relaciones Internacionales, con Máster en Políticas y Prácticas para el Desarrollo y la Cooperación Internacional. Amplia experiencia en la articulación de organizaciones en América Latina.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/GRECIA (SECRETARIA GENERAL).png') }}" alt="Lic. Grecia Karol Del Aguila Donayre">
+                    <h3>Lic. Grecia Karol Del Aguila Donayre</h3>
+                    <h4>Secretaria General</h4>
+                    <p>Psicóloga clínica, especializada en el abordaje integral de la salud mental, con enfoque en el bienestar emocional y el desarrollo de recursos psicológicos adaptativos. Su práctica se fundamenta en la escucha empática y el respeto por la singularidad de cada persona.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/ANDY (TESORERO).jpg') }}" alt="Andy Paul García Orbe">
+                    <h3>Andy Paul García Orbe</h3>
+                    <h4>Tesorero</h4>
+                    <p>Dr. Andy G. Especialista en Psicoloía clínica y de la Salud, con amplia formación académica que incluye grados de Licenciado, Maestro y Doctor en Psicología por la Universidad César Vallejo. Además, es especialista en Diversidad e Inclusión Educativa, con sólida experiencia profesional y colegiado C.P.P 17532 – RNE 566.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/MONICA (PRIMER VOCAL).png') }}" alt="Monica Perez Tello">
+                    <h3>Monica Perez Tello</h3>
+                    <h4>Primer Vocal</h4>
+                    <p>Ingeniera Ambiental con experiencia en el manejo de Sistemas de Información Geográfica (SIG), comprometida con el desarrollo sostenible y la gestión responsable de los recursos naturales. Especializada en el uso de la tecnología para fortalecer la agricultura sostenible.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='img/NUESTRO EQUIPO/MARX (SEGUNDO VOCAL).png') }}" alt="Marx Engels Cardenas Perez">
+                    <h3>Marx Engels Cardenas Perez</h3>
+                    <h4>Segundo Vocal</h4>
+                    <p>Licenciado en Química con más de 13 años de experiencia en el sector agrícola, ganadero y agroindustrial, especializado en gestión de calidad láctea, mejora de suelos y productividad. Ha liderado proyectos de innovación tecnológica y sostenibilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if talleres and talleres|length > 0 %}
+    <section id="talleres" class="talleres">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.8rem; text-align: center; color: var(--primary-color); margin-bottom: 3rem; letter-spacing: 2px;">Nuestros Talleres y Actividades</h2>
+            <div class="talleres-grid">
+                {% for t in talleres %}
+                <div class="taller-item">
+                    <img src="{{ url_for('static', filename=t) }}" alt="Taller APRODMAYO" loading="lazy">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section id="como-lo-hacemos">
+        <div class="container">
+            <h2>Cómo lo Hacemos</h2>
+            <div class="how-we-do-grid">
+                <div class="how-card">
+                    <div class="how-icon">
+                        <i class="fas fa-bullhorn wave-animation"></i>
+                    </div>
+                    <div class="how-content">
+                        <h3>Prevención y Conciencia</h3>
+                        <p>Nos esforzamos por crear conciencia y prevenir la violencia de género a través de campañas educativas, charlas comunitarias y talleres en escuelas y comunidades.</p>
+                    </div>
+                </div>
+                
+                <div class="how-card">
+                    <div class="how-icon">
+                        <i class="fas fa-handshake shake-animation"></i>
+                    </div>
+                    <div class="how-content">
+                        <h3>Colaboración Activa</h3>
+                        <p>Trabajamos en estrecha colaboración con mujeres líderes y organizaciones locales para abordar las raíces profundas de la violencia y promover un cambio cultural.</p>
+                    </div>
+                </div>
+                
+                <div class="how-card">
+                    <div class="how-icon">
+                        <i class="fas fa-graduation-cap bounce-animation"></i>
+                    </div>
+                    <div class="how-content">
+                        <h3>Formación y Empleo</h3>
+                        <p>Generamos oportunidades de formación técnica y vocacional para que las mujeres puedan acceder a un empleo digno que les permita tener autonomía económica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="valores">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.8rem; text-align: center; color: var(--primary-color); margin-bottom: 3rem; letter-spacing: 2px;">Nuestros Valores</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>Igualdad</h3>
+                    <div class="value-description">
+                        Creemos firmemente en la igualdad de derechos y oportunidades para todas las personas.<br>
+                        Trabajamos para eliminar cualquier forma de discriminación.<br>
+                        Promovemos un trato justo e igualitario sin distinción de género, raza o condición social.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <h3>Compromiso</h3>
+                    <div class="value-description">
+                        Estamos comprometidos con la transformación social y el bienestar de las mujeres.<br>
+                        Dedicamos nuestro tiempo y esfuerzo con pasión y determinación.<br>
+                        Perseveramos ante los desafíos con dedicación constante.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <h3>Respeto</h3>
+                    <div class="value-description">
+                        Valoramos la dignidad y los derechos de cada persona que atendemos.<br>
+                        Escuchamos con atención y sin juzgar las experiencias de quienes nos buscan.<br>
+                        Tratamos a todos con cortesía, empatía y consideración.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <h3>Honestidad</h3>
+                    <div class="value-description">
+                        Actuamos con transparencia y sinceridad en todas nuestras acciones.<br>
+                        Comunicamos información veraz y precisa sobre nuestro trabajo.<br>
+                        Mantenemos la confianza a través de la integridad en nuestras decisiones.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <h3>Solidaridad</h3>
+                    <div class="value-description">
+                        Nos unimos en apoyo mutuo para enfrentar los desafíos juntos.<br>
+                        Compartimos recursos y conocimientos para el beneficio común.<br>
+                        Extendemos nuestra mano a quienes más lo necesitan.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <h3>Justicia</h3>
+                    <div class="value-description">
+                        Luchamos por un sistema justo que proteja los derechos de las mujeres.<br>
+                        Buscamos reparar las desigualdades históricas y estructurales.<br>
+                        Defendemos el acceso equitativo a oportunidades y recursos.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="objetivos">
+        <div class="container">
+            <h2>Nuestros Objetivos</h2>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="fas fa-balance-scale balance-animation"></i>
+                    </div>
+                    <div class="obj-content">
+                        <h3>Igualdad de Género</h3>
+                        <p>Trabajar para garantizar el pleno respeto de los derechos humanos de las mujeres, abordando las brechas y desigualdades existentes.</p>
+                    </div>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="fas fa-heart-pulse heartbeat-animation"></i>
+                    </div>
+                    <div class="obj-content">
+                        <h3>Salud y Bienestar</h3>
+                        <p>Brindar apoyo psicológico y social a mujeres que han experimentado violencia de género, asegurando la recuperación integral y la construcción de una vida autónoma.</p>
+                    </div>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="fas fa-chart-line growth-animation"></i>
+                    </div>
+                    <div class="obj-content">
+                        <h3>Reducción de Desigualdades</h3>
+                        <p>Desarrollar programas y campañas de concientización para prevenir y reducir la violencia de género en todas sus formas.</p>
+                    </div>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="fas fa-briefcase work-animation"></i>
+                    </div>
+                    <div class="obj-content">
+                        <h3>Trabajo Decente</h3>
+                        <p>Impulsar programas que fortalezcan las habilidades, la autoestima y la independencia económica de las mujeres.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.8rem; text-align: center; color: var(--primary-color); margin-bottom: 3rem; letter-spacing: 2px;">Nuestros Proyectos</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800" alt="Albergue de Acogida">
+                    <div class="project-content">
+                        <h3>Construcción de Albergue de Acogida</h3>
+                        <p>Espacio seguro para mujeres en situación de vulnerabilidad.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800" alt="Asistencia Médica">
+                    <div class="project-content">
+                        <h3>Asistencia Médica y Psicológica</h3>
+                        <p>Atención integral para la recuperación y sanación.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800" alt="Formación Técnica">
+                    <div class="project-content">
+                        <h3>Cursos de Formación Técnica</h3>
+                        <p>Capacitación para el desarrollo profesional.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800" alt="Programa de Becas">
+                    <div class="project-content">
+                        <h3>Programas de Becas</h3>
+                        <p>Apoyo educativo para niñas y mujeres.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1590402494610-2c378a9114c6?auto=format&fit=crop&w=800" alt="Emprendimiento">
+                    <div class="project-content">
+                        <h3>Programas de Emprendimiento</h3>
+                        <p>Apoyo para el desarrollo empresarial.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=800" alt="Viviendas de Emergencia">
+                    <div class="project-content">
+                        <h3>Construcción de Viviendas de Emergencia</h3>
+                        <p>Soluciones habitacionales temporales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <!-- Sección Contacto y Redes -->
+            <div class="footer-section">
+                <h2>
+                    <i class="fas fa-qrcode"></i>
+                    Escanea y Conéctate
+                </h2>
+                <div class="social-grid">
+                    <a href="https://wa.me/51975357193" target="_blank" class="social-item">
+                        <img src="{{ url_for('static', filename='img/QR WASAP.png') }}" alt="WhatsApp QR" class="qr-code">
+                        <i class="fab fa-whatsapp fa-2x"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://www.facebook.com/aprodmayo" target="_blank" class="social-item">
+                        <img src="{{ url_for('static', filename='img/QR FACEBOOK.png') }}" alt="Facebook QR" class="qr-code">
+                        <i class="fab fa-facebook fa-2x"></i>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://www.instagram.com/aprodmayo2025/" target="_blank" class="social-item">
+                        <img src="{{ url_for('static', filename='img/QR INSTAGRAM.png') }}" alt="Instagram QR" class="qr-code">
+                        <i class="fab fa-instagram fa-2x"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.youtube.com/@aprodmayo_org" target="_blank" class="social-item">
+                        <img src="{{ url_for('static', filename='img/QR YOUTUBE.png') }}" alt="YouTube QR" class="qr-code">
+                        <i class="fab fa-youtube fa-2x"></i>
+                        <span>YouTube</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sección Ubicación -->
+            <div class="footer-section">
+                <h2>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Nuestra Ubicación
+                </h2>
+                <p>
+                    Jr. Daniel Alcides Carrión Mz. C Lt. 6
+                    Urb. Satélite – La Banda de Shilcayo
+                    San Martín, Perú
+                </p>
+                <div class="contact-phone">
+                    <i class="fas fa-phone"></i>
+                    +51 975 357 193
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d997.1113645656595!2d-76.34885533046727!3d-6.485264000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjknMDYuOSJTIDc2wrAyMCc1Mi43Ilc!5e0!3m2!1ses!2spe!4v1698201547736!5m2!1ses!2spe"
+                        width="100%"
+                        height="450"
+                        style="border:0;border-radius:10px;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 APRODMAYO - Todos los derechos reservados</p>
+            <div class="version-info">
+                Versión 1.0.0 | By Eleazar Dávila Segura
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</body>
+</html>
