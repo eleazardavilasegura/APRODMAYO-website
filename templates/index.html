@@ -31,7 +31,7 @@
         /* 2. BARRA DE NAVEGACIÓN */
         nav {
             background-color: var(--primary-color);
-            padding: 1rem;
+            padding: 1rem 0;
             position: fixed;
             width: 100%;
             top: 0;
@@ -42,10 +42,11 @@
         nav ul {
             list-style: none;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             flex-wrap: nowrap;
-            width: 100%;
-            padding: 0 2rem;
+            gap: 0.05rem;
+            padding: 0;
+            margin: 0;
         }
 
         nav a {
@@ -53,16 +54,17 @@
             text-decoration: none;
             font-weight: 700;
             font-family: 'Montserrat', 'Inter', sans-serif;
-            font-size: 1.1rem;
-            letter-spacing: 0.8px;
+            font-size: 0.8rem;
+            letter-spacing: 0.2px;
             transition: all 0.3s ease;
-            padding: 0.8rem 0.8rem;
-            border-radius: 8px;
+            padding: 0.5rem 0.3rem;
+            border-radius: 6px;
             position: relative;
             text-transform: uppercase;
             white-space: nowrap;
             text-align: center;
-            flex: 1;
+            flex: none;
+            display: block;
         }
 
         nav a::after {
@@ -116,16 +118,16 @@
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(139, 38, 131, 0.08));
             backdrop-filter: blur(15px);
             border: 3px solid rgba(34, 158, 29, 0.4);
-            border-radius: 25px;
-            padding: 2.5rem;
+            border-radius: 22px;
+            padding: 2rem;
             text-align: center;
             position: relative;
             overflow: hidden;
             transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
             box-shadow: 0 15px 40px rgba(139, 38, 131, 0.15);
             flex: 1;
-            min-width: 320px;
-            max-width: 380px;
+            min-width: 290px;
+            max-width: 350px;
             animation: float 6s ease-in-out infinite;
         }
 
@@ -223,10 +225,10 @@
 
         .about-card h3 {
             color: var(--primary-color);
-            font-size: 2rem;
+            font-size: 1.6rem;
             margin-bottom: 1.5rem;
             font-weight: 700;
-            text-align: center;
+            text-align: justify;
             font-family: 'Montserrat', 'Poppins', sans-serif;
             letter-spacing: 0.8px;
             text-shadow: 0 2px 4px rgba(139, 38, 131, 0.2);
@@ -237,8 +239,8 @@
         .about-card p {
             color: var(--text-color);
             line-height: 1.8;
-            font-size: 1.1rem;
-            text-align: center;
+            font-size: 0.9rem;
+            text-align: justify;
             font-weight: 400;
             font-family: 'Inter', 'Poppins', sans-serif;
             margin: 0 auto;
@@ -568,7 +570,7 @@
             color: var(--primary-color);
             margin-bottom: 2rem;
             text-align: center;
-            font-size: 3rem;
+            font-size: 1.8rem;
             font-family: 'Playfair Display', 'Montserrat', serif;
             font-weight: 700;
             letter-spacing: 1px;
@@ -591,7 +593,7 @@
         h3 {
             color: var(--primary-color);
             margin-bottom: 1rem;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-family: 'Montserrat', 'Poppins', sans-serif;
             font-weight: 600;
             letter-spacing: 0.5px;
@@ -601,7 +603,7 @@
             max-width: 800px;
             margin: 0 auto 1.5rem;
             text-align: justify;
-            font-size: 1.1rem;
+            font-size: 0.9rem;
             font-family: 'Inter', 'Poppins', sans-serif;
             font-weight: 400;
             line-height: 1.7;
@@ -609,100 +611,183 @@
             color: var(--text-color);
         }
 
-        /* 4. SLIDER PRINCIPAL (CORREGIDO) */
+        /* 4. SLIDER PRINCIPAL - CARRUSEL CON FUNDIDO (mejorado) */
         .hero {
             position: relative;
-            width: 100%;
-            height: 85vh;
+            width: 100vw; /* ocupar todo el ancho de la ventana */
+            /* Altura flexible que se ajusta a las imágenes */
+            height: auto;
+            min-height: 60vh; /* altura mínima razonable */
+            max-height: 90vh; /* altura máxima para no ocupar toda la pantalla */
             overflow: hidden;
             background: var(--light-bg);
+            margin-left: calc(-50vw + 50%); /* centrar el hero que es más ancho que su contenedor */
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
+        /* Apilamos las diapositivas y controlamos la opacidad para un cross-fade suave */
         .slider-track {
+            position: relative;
+            width: 100%;
+            height: auto;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cada slide se superpone completamente - fade transition */
+        .slide {
             position: absolute;
             top: 0;
             left: 0;
-            width: 400%; /* 4 imágenes = 400% */
-            height: 100%;
+            width: 100%;
+            height: auto;
+            min-height: 60vh;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+            pointer-events: none; /* evita clicks sobre imágenes no activas */
             display: flex;
-            /* Animación del slider: 20 segundos por ciclo completo */
-            animation: slide 20s ease infinite;
+            align-items: center;
+            justify-content: center;
         }
 
-        .slide {
-            width: 25%; /* Cada imagen ocupa 25% del total (100%/4) */
-            height: 100%;
-            position: relative;
+        /* Diapositiva activa es completamente visible */
+        .slide.active {
+            opacity: 1;
+            z-index: 3;
+            pointer-events: auto;
         }
 
         .slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            width: 100vw; /* ancho completo de la ventana */
+            height: auto; /* altura automática para mantener proporción */
+            max-height: 90vh; /* límite de altura máxima */
+            object-fit: contain; /* mostrar imagen completa sin cortes */
             object-position: center;
-            filter: brightness(0.85);
+            filter: brightness(0.78);
             background-color: var(--light-bg);
+            transition: transform 12s ease; /* efecto de zoom lento mientras está activa */
+            display: block;
         }
 
-        .slide::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* Animación del slider con tiempos optimizados:
-           - Cada imagen se muestra durante 4.5 segundos
-           - La transición entre imágenes dura 0.5 segundos
-           - Ciclo completo: 20 segundos */
-        @keyframes slide {
-            0%   { transform: translateX(0); }       /* Primera imagen */
-            22%  { transform: translateX(0); }       /* Mantiene primera imagen */
-            25%  { transform: translateX(-25%); }    /* Transición a segunda */
-            47%  { transform: translateX(-25%); }    /* Mantiene segunda imagen */
-            50%  { transform: translateX(-50%); }    /* Transición a tercera */
-            72%  { transform: translateX(-50%); }    /* Mantiene tercera imagen */
-            75%  { transform: translateX(-75%); }    /* Transición a cuarta */
-            97%  { transform: translateX(-75%); }    /* Mantiene cuarta imagen */
-            100% { transform: translateX(-100%); }   /* Vuelve al inicio */
+        .slide.active img {
+            transform: scale(1.03);
         }
 
         .hero-content {
-            position: relative;
-            z-index: 5;
-            color: white !important;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0.5rem;
+            z-index: 10;
             text-align: center;
-            padding: 2rem;
-            backdrop-filter: blur(0px) saturate(1.1);
-        }
-        
-        .hero-content p {
-            color: white !important;
+            background: transparent;
+            padding: 1rem 2rem;
+            pointer-events: none;
+            max-width: 700px;
+            animation: fadeInUp 1.2s ease-out;
         }
 
-        .hero h1 {
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.98) !important;
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0 auto;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7), 
+                         0 2px 4px rgba(0, 0, 0, 0.8);
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        /* Animación de entrada para el hero-content */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Efecto de respiración sutil para el texto */
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 
+                             0 2px 4px rgba(0, 0, 0, 0.9);
+            }
+            50% {
+                text-shadow: 0 8px 25px rgba(0, 0, 0, 0.9), 
+                             0 3px 6px rgba(0, 0, 0, 1),
+                             0 0 20px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+
+
+        .hero-content h1 {
             color: white;
-            font-size: 4rem;
-            margin-bottom: 0.5rem;
-            font-family: 'Playfair Display', 'Montserrat', serif;
+            font-size: 3.5rem;
+            margin: 0 0 0.8rem 0;
+            font-family: 'Playfair Display', serif;
             font-weight: 900;
-            text-shadow: 0 8px 24px rgba(0,0,0,0.6);
-            letter-spacing: 2px;
+            letter-spacing: 4px;
+            text-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 
+                         0 2px 4px rgba(0, 0, 0, 0.9);
             text-transform: uppercase;
+            animation: textGlow 4s ease-in-out infinite;
         }
 
         .hero p {
             font-family: 'Montserrat', 'Inter', sans-serif;
-            font-size: 1.3rem;
+            font-size: 0.95rem;
             font-weight: 300;
             letter-spacing: 1px;
             text-shadow: 0 4px 12px rgba(0,0,0,0.5);
             color: white !important;
+            pointer-events: none;
+            margin-top: 0.25rem;
+            text-align: center;
+        }
+
+        /* Bloque CTA debajo del hero */
+
+        /* Bloque CTA a ancho completo para resaltar */
+        .hero-cta {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(139,38,131,0.08), rgba(34,158,29,0.06));
+            padding: 2.25rem 0;
+            box-shadow: 0 8px 30px rgba(139,38,131,0.06);
+        }
+
+        .hero-cta .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-cta .btn {
+            pointer-events: auto;
+            z-index: 6;
+            padding: 1rem 2.5rem;
+            font-size: 1.05rem;
+            box-shadow: 0 18px 40px rgba(139,38,131,0.12);
+        }
+
+        @media (max-width: 768px) {
+            .hero-cta { padding: 1.25rem 1rem; }
+            .hero-cta .btn { padding: 0.9rem 2rem; }
         }
 
         /* 5. SECCIÓN DE VALORES */
@@ -717,21 +802,41 @@
         }
 
         .value-card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
-            padding: 3rem 2rem;
-            border-radius: 20px;
+            background: #ffffff;
+            padding: 1.7rem 1.2rem;
+            border-radius: 17px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(139, 38, 131, 0.15);
-            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(139, 38, 131, 0.15);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
             overflow: hidden;
-            min-height: 220px;
+            min-height: 250px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            border: 3px solid rgba(139, 38, 131, 0.3);
-            backdrop-filter: blur(10px);
+            border: 2px solid rgba(139, 38, 131, 0.25);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9), 
+                rgba(244, 194, 230, 0.4));
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(155, 47, 119, 0.2);
+            transition: all 0.4s ease;
+            padding: 8px;
+            border: 2px solid rgba(139, 38, 131, 0.2);
+        }
+
+        .value-icon img {
+            transition: all 0.3s ease;
         }
 
         .value-card::before {
@@ -751,10 +856,25 @@
         }
 
         .value-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(139, 38, 131, 0.25);
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
+            transform: translateY(-12px);
+            box-shadow: 0 20px 45px rgba(139, 38, 131, 0.2);
+            background: linear-gradient(145deg, #ffffff, #fefefe);
+            border-color: var(--secondary-color);
+            border-width: 3px;
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 15px 35px rgba(139, 38, 131, 0.25);
+            background: linear-gradient(135deg, 
+                #ffffff, 
+                rgba(244, 194, 230, 0.15));
+            border-color: var(--secondary-color);
+            border-width: 3px;
+        }
+
+        .value-card:hover .value-icon img {
+            transform: scale(1.1);
         }
 
         .value-card:hover::before {
@@ -762,29 +882,44 @@
         }
 
         .value-card h3 {
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             letter-spacing: 1px;
-            transition: all 0.3s ease;
-            color: var(--primary-color);
+            transition: all 0.4s ease;
+            color: #8b2683;
+            text-transform: uppercase;
         }
 
         .value-card:hover h3 {
-            color: white;
+            color: #8b2683;
+            font-weight: 800;
+            letter-spacing: 2px;
+            transform: scale(1.1);
+            text-shadow: 0 2px 4px rgba(139, 38, 131, 0.1);
+        }
+
+        .value-card:hover .value-description {
+            color: #1a1a1a;
+            font-weight: 600;
+            transform: scale(1.02);
+            text-shadow: none;
         }
 
         .value-description {
-            opacity: 0;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
-            text-align: center;
+            opacity: 1;
+            position: relative;
+            width: 100%;
+            text-align: justify;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #2c2c2c;
+            transition: all 0.4s ease;
+            font-weight: 500;
             color: white;
-            font-size: 1rem;
+            font-size: 0.8rem;
             font-family: 'Inter', sans-serif;
             font-weight: 400;
             line-height: 1.5;
@@ -818,15 +953,15 @@
                 rgba(34, 158, 29, 0.05));
             backdrop-filter: blur(20px);
             border: 3px solid rgba(139, 38, 131, 0.5);
-            border-radius: 30px;
-            padding: 2.5rem;
+            border-radius: 27px;
+            padding: 2rem;
             position: relative;
             overflow: hidden;
             transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
             box-shadow: 0 20px 50px rgba(139, 38, 131, 0.2);
             flex: 1;
-            min-width: 350px;
-            max-width: 400px;
+            min-width: 320px;
+            max-width: 370px;
             animation: floatUp 4s ease-in-out infinite;
         }
 
@@ -927,16 +1062,16 @@
 
         .how-content h3 {
             color: var(--primary-color);
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             margin-bottom: 1rem;
             font-weight: 700;
-            text-align: center;
+            text-align: justify;
         }
 
         .how-content p {
             color: var(--text-color);
             line-height: 1.7;
-            font-size: 1rem;
+            font-size: 0.8rem;
             text-align: justify;
         }
 
@@ -959,16 +1094,112 @@
             border: 3px solid white;
         }
 
-        /* 5.7. SECCIÓN MISIÓN Y VISIÓN INTEGRADA - DISEÑO VIBRANTE */
-        .mission-vision-integrated {
+        /* 5.7. SECCIÓN MISIÓN Y VISIÓN INTEGRADA - DISEÑO HORIZONTAL ÚNICO */
+        .mission-vision-single {
             display: flex;
             justify-content: center;
-            align-items: stretch;
-            gap: 3rem;
             margin-top: 4rem;
-            max-width: 1200px;
             padding-top: 3rem;
             border-top: 2px solid rgba(155, 47, 119, 0.2);
+        }
+
+        .mission-vision-container {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.15), 
+                rgba(155, 47, 119, 0.08),
+                rgba(244, 194, 230, 0.05));
+            backdrop-filter: blur(25px);
+            border: 4px solid rgba(139, 38, 131, 0.4);
+            border-radius: 35px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 25px 60px rgba(155, 47, 119, 0.2);
+            max-width: 1200px;
+            width: 100%;
+            animation: breathe 5s ease-in-out infinite;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .mission-section, .vision-section {
+            text-align: center;
+        }
+
+        .mission-section .mv-icon, .vision-section .mv-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            padding: 10px;
+        }
+
+        .mission-section h3, .vision-section h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mission-section .mv-content, .vision-section .mv-content {
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .mission-section .mv-content p, .vision-section .mv-content p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-align: justify;
+        }
+
+        .mission-vision-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 150%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 215, 0, 0.3),
+                transparent);
+            transition: left 1.5s ease-in-out;
+        }
+
+        .mission-vision-container:hover::before {
+            left: 150%;
+        }
+
+        .mission-vision-container:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 35px 80px rgba(155, 47, 119, 0.4);
+            border-color: rgba(255, 215, 0, 0.7);
+        }
+
+        .mission-section:hover .mv-icon, .vision-section:hover .mv-icon {
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        .mission-section .mv-icon img, .vision-section .mv-icon img {
+            transition: all 0.3s ease;
+            filter: none;
+        }
+
+        .mission-section:hover .mv-icon img, .vision-section:hover .mv-icon img {
+            transform: scale(1.08);
+            filter: none;
         }
 
         .mission-card, .vision-card {
@@ -1066,10 +1297,10 @@
 
         .mv-content h3 {
             color: var(--primary-color);
-            font-size: 2.2rem;
+            font-size: 1.8rem;
             margin-bottom: 1.8rem;
             font-weight: 800;
-            text-align: center;
+            text-align: justify;
             font-family: 'Poppins', 'Roboto', 'Segoe UI', Arial, sans-serif;
             letter-spacing: 0.8px;
             text-shadow: 0 3px 6px rgba(0,0,0,0.15);
@@ -1079,9 +1310,9 @@
         .mv-content p {
             color: var(--text-color);
             line-height: 1.8;
-            font-size: 1.15rem;
+            font-size: 0.9rem;
             margin-bottom: 1.2rem;
-            text-align: center;
+            text-align: justify;
             font-weight: 400;
             font-family: 'Poppins', 'Roboto', 'Segoe UI', Arial, sans-serif;
             letter-spacing: 0.4px;
@@ -1120,8 +1351,8 @@
                 rgba(34, 158, 29, 0.04));
             backdrop-filter: blur(20px);
             border: 3px solid rgba(139, 38, 131, 0.5);
-            border-radius: 25px;
-            padding: 2.5rem;
+            border-radius: 22px;
+            padding: 2rem;
             position: relative;
             overflow: hidden;
             transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
@@ -1191,7 +1422,7 @@
 
         .obj-content h3 {
             color: var(--primary-color);
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             margin-bottom: 1rem;
             font-weight: 700;
         }
@@ -1199,7 +1430,7 @@
         .obj-content p {
             color: var(--text-color);
             line-height: 1.7;
-            font-size: 0.95rem;
+            font-size: 0.8rem;
             text-align: justify;
         }
 
@@ -1259,7 +1490,7 @@
         .project-content h3 {
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             color: var(--primary-color);
             margin-bottom: 1rem;
             letter-spacing: 1px;
@@ -1267,10 +1498,11 @@
 
         .project-content p {
             font-family: 'Inter', sans-serif;
-            font-size: 1rem;
+            font-size: 0.8rem;
             color: #555;
             line-height: 1.6;
             font-weight: 400;
+            text-align: justify;
         }
 
         /* 7. GALERÍA DE TALLERES */
@@ -1334,10 +1566,10 @@
 
         .team-member {
             text-align: center;
-            padding: 2rem;
+            padding: 1.7rem;
             background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
             backdrop-filter: blur(20px);
-            border-radius: 20px;
+            border-radius: 17px;
             box-shadow: 0 10px 30px rgba(139, 38, 131, 0.15);
             transition: all 0.4s ease;
             border: 3px solid rgba(139, 38, 131, 0.2);
@@ -1384,7 +1616,7 @@
         .team-member h3 {
             color: var(--primary-color);
             margin-bottom: 0.5rem;
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             letter-spacing: 1px;
@@ -1392,7 +1624,7 @@
 
         .team-member h4 {
             color: var(--secondary-color);
-            font-size: 1.2rem;
+            font-size: 1rem;
             margin-bottom: 1.2rem;
             font-family: 'Montserrat', sans-serif;
             font-weight: 600;
@@ -1401,9 +1633,9 @@
         }
 
         .team-member p {
-            font-size: 1rem;
+            font-size: 0.8rem;
             color: #555;
-            text-align: center;
+            text-align: justify;
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
             font-weight: 400;
@@ -1432,7 +1664,7 @@
             border-radius: 50px;
             font-family: 'Montserrat', 'Inter', sans-serif;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.8rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             transition: all 0.4s ease;
@@ -1557,7 +1789,7 @@
 
         .footer-section h2 {
             color: white;
-            font-size: 2rem;
+            font-size: 1.6rem;
             margin-bottom: 2rem;
             display: flex;
             align-items: center;
@@ -1565,7 +1797,7 @@
         }
 
         .footer-section .contact-number {
-            font-size: 2rem;
+            font-size: 1.6rem;
             margin: 1rem 0;
             display: flex;
             align-items: center;
@@ -1819,7 +2051,7 @@
             justify-content: center;
             gap: 0.8rem;
             color: white;
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: 500;
             background: rgba(255, 255, 255, 0.1);
             padding: 1rem 2rem;
@@ -1827,6 +2059,54 @@
             margin: 1.5rem auto;
             max-width: 300px;
             transition: all 0.3s ease;
+        }
+
+        /* ESTILOS GENERALES PARA ICONOS DE IMAGEN */
+        .icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95), 
+                rgba(244, 194, 230, 0.1));
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(139, 38, 131, 0.15);
+            padding: 8px;
+        }
+
+        .icon-container:hover {
+            transform: scale(1.15) rotate(8deg);
+            background: linear-gradient(135deg, 
+                #ffffff, 
+                rgba(244, 194, 230, 0.08));
+            border-color: var(--secondary-color);
+            border-width: 3px;
+            box-shadow: 0 8px 20px rgba(139, 38, 131, 0.2);
+        }
+
+        .icon-container img {
+            transition: all 0.3s ease;
+        }
+
+        .icon-container:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Ajustes específicos para diferentes tamaños de iconos */
+        .card-icon.icon-container {
+            width: 80px;
+            height: 80px;
+        }
+
+        .how-icon.icon-container {
+            width: 100px;
+            height: 100px;
+        }
+
+        .obj-icon.icon-container {
+            width: 90px;
+            height: 90px;
         }
 
         .contact-phone:hover {
@@ -1841,10 +2121,11 @@
         .location-text {
             color: white;
             margin: 0.5rem 0;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             line-height: 1.5;
             max-width: 300px;
             margin: 0 auto 1rem;
+            text-align: justify;
         }
 
         .copyright {
@@ -1852,7 +2133,7 @@
             margin: 2rem 0 0 0;
             padding: 2rem 1rem;
             border-top: 1px solid rgba(244,194,230,0.3);
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: white;
             background: rgba(0,0,0,0.3);
             width: 100%;
@@ -1878,7 +2159,7 @@
             background: rgba(244,194,230,0.1);
             border-radius: 20px;
             margin-top: 1rem;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
         }
 
         /* Media queries actualizados */
@@ -1913,8 +2194,24 @@
                 font-size: 2rem;
             }
 
-            .hero h1 {
-                font-size: 2.5rem;
+            .hero-content {
+                bottom: 0.3rem;
+                max-width: 95%;
+                padding: 0.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.3rem;
+                letter-spacing: 2px;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+                line-height: 1.4;
+                letter-spacing: 0.5px;
+                max-width: 100%;
+                text-align: center;
             }
 
             .values-grid {
@@ -1922,6 +2219,17 @@
                 grid-template-rows: repeat(6, 1fr);
                 gap: 1.5rem;
                 padding: 0 1rem;
+            }
+
+            .value-icon {
+                width: 70px;
+                height: 70px;
+                margin: 0.5rem auto;
+            }
+
+            .value-card {
+                min-height: 220px;
+                padding: 1.2rem 0.8rem;
             }
 
             .value-card {
@@ -1940,9 +2248,9 @@
             }
 
             .about-card {
-                padding: 2rem 1.5rem;
-                min-width: 280px;
-                max-width: 350px;
+                padding: 1.7rem 1.2rem;
+                min-width: 260px;
+                max-width: 320px;
                 width: 100%;
             }
 
@@ -1967,10 +2275,10 @@
             }
 
             .how-card {
-                min-width: 300px;
-                max-width: 350px;
+                min-width: 280px;
+                max-width: 320px;
                 width: 100%;
-                padding: 2rem 1.5rem;
+                padding: 1.7rem 1.2rem;
             }
 
             .how-icon {
@@ -1988,12 +2296,25 @@
                 font-size: 1rem;
             }
 
-            .mission-vision-integrated {
-                flex-direction: column;
-                align-items: center;
-                gap: 2rem;
-                margin-top: 3rem;
-                padding-top: 2rem;
+            .mission-vision-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 2rem;
+            }
+
+            .mission-section .mv-icon, .vision-section .mv-icon {
+                width: 100px;
+                height: 100px;
+                padding: 8px;
+            }
+
+            .mission-section .mv-icon, .vision-section .mv-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .mission-section h3, .vision-section h3 {
+                font-size: 1.4rem;
             }
 
             .mission-card, .vision-card {
@@ -2022,9 +2343,9 @@
             }
 
             .objective-card {
-                max-width: 400px;
+                max-width: 370px;
                 margin: 0 auto;
-                padding: 2rem 1.5rem;
+                padding: 1.7rem 1.2rem;
             }
 
             .obj-icon {
@@ -2080,13 +2401,13 @@
 </head>
 <body>
     <nav>
-        <div class="nav-inner container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
-            <div class="brand" style="display:flex;align-items:center;gap:1rem;">
+        <div class="nav-inner" style="display:flex;align-items:center;justify-content:flex-end;width:100%;padding:0 1rem;gap:0.2rem;">
+            <div class="brand" style="display:flex;align-items:center;">
                 {% if logo %}
                 <img src="{{ url_for('static', filename=logo) }}" alt="Logo APRODMAYO" class="logo" style="height:56px;"/>
                 {% endif %}
             </div>
-            <ul style="display:flex;list-style:none;gap:1rem;align-items:center;margin:0;padding:0;">
+            <ul style="display:flex;list-style:none;gap:0.1rem;align-items:center;margin:0;padding:0;">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#quienes-somos">Quiénes Somos</a></li>
                 <li><a href="#equipo">Nuestro Equipo</a></li>
@@ -2103,7 +2424,7 @@
         <div class="slider-track">
             {% for p in portadas %}
             <div class="slide">
-                <img src="{{ url_for('static', filename=p) }}" alt="APRODMAYO">
+                <img src="{{ url_for('static', filename=p) }}" alt="APRODMAYO" loading="lazy">
             </div>
             {% endfor %}
         </div>
@@ -2111,32 +2432,38 @@
         <div class="hero-content">
             <h1>APRODMAYO</h1>
             <p>Por los derechos de la mujer y los integrantes del grupo familiar</p>
-            <a href="#contacto" class="btn">Únete a Nuestra Causa</a>
         </div>
     </section>
+
+    <!-- Bloque para el botón (CTA) separado del hero para no tapar las imágenes -->
+    <div class="hero-cta">
+        <div class="container">
+            <a href="#contacto" class="btn">Únete a Nuestra Causa</a>
+        </div>
+    </div>
 
     <section id="quienes-somos">
         <div class="container">
             <h2>Quiénes Somos</h2>
             <div class="about-grid">
                 <div class="about-card main-card">
-                    <div class="card-icon">
-                        <i class="fas fa-heart pulse-animation"></i>
+                    <div class="card-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/corazon.png') }}" alt="Corazón" style="width:48px;height:48px;object-fit:contain;">
                     </div>
                     <p>Una Organización sin fines de lucro comprometida con la defensa de los derechos de las mujeres y la erradicación de la violencia de género.</p>
                 </div>
                 
                 <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-hands-helping rotate-animation"></i>
+                    <div class="card-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/manos ayudando.png') }}" alt="Manos Ayudando" style="width:48px;height:48px;object-fit:contain;">
                     </div>
                     <h3>Apoyo Integral</h3>
                     <p>Trabajamos incansablemente para ofrecer apoyo integral a mujeres que han experimentado violencia de género.</p>
                 </div>
                 
                 <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-shield-alt glow-animation"></i>
+                    <div class="card-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/escudo.png') }}" alt="Escudo" style="width:48px;height:48px;object-fit:contain;">
                     </div>
                     <h3>Nuestros Servicios</h3>
                     <p>Atención psicológica, asistencia legal, refugio seguro y programas de empoderamiento para ayudar a las mujeres a reconstruir sus vidas.</p>
@@ -2144,26 +2471,28 @@
             </div>
             
             <!-- Sección Misión y Visión integrada -->
-            <div class="mission-vision-integrated">
-                <div class="mission-card">
-                    <div class="mv-icon">
-                        <i class="fas fa-compass compass-animation"></i>
+            <div class="mission-vision-single">
+                <div class="mission-vision-container">
+                    <div class="mission-section">
+                        <div class="mv-icon">
+                            <img src="{{ url_for('static', filename='img/MISION Y VISION/MISION.png') }}" alt="Misión" style="width:60px;height:60px;object-fit:contain;">
+                        </div>
+                        <h3>Nuestra Misión</h3>
+                        <div class="mv-content">
+                            <p>Trabajar incansablemente para promover y proteger los derechos de las mujeres, erradicar la violencia de género, brindar atención psicosocial integral y fomentar el empoderamiento de las mujeres en todas las etapas de la vida.</p>
+                            <p>Construir una sociedad justa e igualitaria a través de acciones que conlleven a transformaciones políticas, económicas, sociales y culturales, mejorando la calidad de vida de las familias.</p>
+                        </div>
                     </div>
-                    <h3>Nuestra Misión</h3>
-                    <div class="mv-content">
-                        <p>Trabajar incansablemente para promover y proteger los derechos de las mujeres, erradicar la violencia de género, brindar atención psicosocial integral y fomentar el empoderamiento de las mujeres en todas las etapas de la vida.</p>
-                        <p>Construir una sociedad justa e igualitaria a través de acciones que conlleven a transformaciones políticas, económicas, sociales y culturales, mejorando la calidad de vida de las familias.</p>
-                    </div>
-                </div>
-                
-                <div class="vision-card">
-                    <div class="mv-icon">
-                        <i class="fas fa-eye vision-animation"></i>
-                    </div>
-                    <h3>Nuestra Visión</h3>
-                    <div class="mv-content">
-                        <p>Aspiramos a ser líderes en la defensa de los derechos de las mujeres, contribuyendo a la creación de un mundo donde todas gocen de igualdad de oportunidades, respeto y participación plena.</p>
-                        <p>Visualizamos una sociedad donde la violencia de género sea cosa del pasado, y donde las mujeres sean agentes activos de cambio y desarrollo de comunidades inclusivas.</p>
+                    
+                    <div class="vision-section">
+                        <div class="mv-icon">
+                            <img src="{{ url_for('static', filename='img/MISION Y VISION/VISION.png') }}" alt="Visión" style="width:60px;height:60px;object-fit:contain;">
+                        </div>
+                        <h3>Nuestra Visión</h3>
+                        <div class="mv-content">
+                            <p>Aspiramos a ser líderes en la defensa de los derechos de las mujeres, contribuyendo a la creación de un mundo donde todas gocen de igualdad de oportunidades, respeto y participación plena.</p>
+                            <p>Visualizamos una sociedad donde la violencia de género sea cosa del pasado, y donde las mujeres sean agentes activos de cambio y desarrollo de comunidades inclusivas.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2240,8 +2569,8 @@
             <h2>Cómo lo Hacemos</h2>
             <div class="how-we-do-grid">
                 <div class="how-card">
-                    <div class="how-icon">
-                        <i class="fas fa-bullhorn wave-animation"></i>
+                    <div class="how-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/megafono.png') }}" alt="Megáfono" style="width:56px;height:56px;object-fit:contain;">
                     </div>
                     <div class="how-content">
                         <h3>Prevención y Conciencia</h3>
@@ -2250,8 +2579,8 @@
                 </div>
                 
                 <div class="how-card">
-                    <div class="how-icon">
-                        <i class="fas fa-handshake shake-animation"></i>
+                    <div class="how-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/apreton-de-manos.png') }}" alt="Apretón de Manos" style="width:56px;height:56px;object-fit:contain;">
                     </div>
                     <div class="how-content">
                         <h3>Colaboración Activa</h3>
@@ -2260,8 +2589,8 @@
                 </div>
                 
                 <div class="how-card">
-                    <div class="how-icon">
-                        <i class="fas fa-graduation-cap bounce-animation"></i>
+                    <div class="how-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/gorro de graduacion.png') }}" alt="Gorro de Graduación" style="width:56px;height:56px;object-fit:contain;">
                     </div>
                     <div class="how-content">
                         <h3>Formación y Empleo</h3>
@@ -2280,6 +2609,9 @@
             <div class="values-grid">
                 <div class="value-card">
                     <h3>Igualdad</h3>
+                    <div class="value-icon">
+                        <img src="{{ url_for('static', filename='img/VALORES/igualdad.png') }}" alt="Igualdad" style="width:60px;height:60px;object-fit:contain;">
+                    </div>
                     <div class="value-description">
                         Creemos firmemente en la igualdad de derechos y oportunidades para todas las personas.<br>
                         Trabajamos para eliminar cualquier forma de discriminación.<br>
@@ -2288,6 +2620,9 @@
                 </div>
                 <div class="value-card">
                     <h3>Compromiso</h3>
+                    <div class="value-icon">
+                        <img src="{{ url_for('static', filename='img/VALORES/compromiso.png') }}" alt="Compromiso" style="width:60px;height:60px;object-fit:contain;">
+                    </div>
                     <div class="value-description">
                         Estamos comprometidos con la transformación social y el bienestar de las mujeres.<br>
                         Dedicamos nuestro tiempo y esfuerzo con pasión y determinación.<br>
@@ -2296,6 +2631,9 @@
                 </div>
                 <div class="value-card">
                     <h3>Respeto</h3>
+                    <div class="value-icon">
+                        <img src="{{ url_for('static', filename='img/VALORES/respeto.png') }}" alt="Respeto" style="width:60px;height:60px;object-fit:contain;">
+                    </div>
                     <div class="value-description">
                         Valoramos la dignidad y los derechos de cada persona que atendemos.<br>
                         Escuchamos con atención y sin juzgar las experiencias de quienes nos buscan.<br>
@@ -2304,6 +2642,9 @@
                 </div>
                 <div class="value-card">
                     <h3>Honestidad</h3>
+                    <div class="value-icon">
+                        <img src="{{ url_for('static', filename='img/VALORES/honestidad.png') }}" alt="Honestidad" style="width:60px;height:60px;object-fit:contain;">
+                    </div>
                     <div class="value-description">
                         Actuamos con transparencia y sinceridad en todas nuestras acciones.<br>
                         Comunicamos información veraz y precisa sobre nuestro trabajo.<br>
@@ -2312,6 +2653,9 @@
                 </div>
                 <div class="value-card">
                     <h3>Solidaridad</h3>
+                    <div class="value-icon">
+                        <img src="{{ url_for('static', filename='img/VALORES/solidaridad.png') }}" alt="Solidaridad" style="width:60px;height:60px;object-fit:contain;">
+                    </div>
                     <div class="value-description">
                         Nos unimos en apoyo mutuo para enfrentar los desafíos juntos.<br>
                         Compartimos recursos y conocimientos para el beneficio común.<br>
@@ -2320,6 +2664,9 @@
                 </div>
                 <div class="value-card">
                     <h3>Justicia</h3>
+                    <div class="value-icon">
+                        <img src="{{ url_for('static', filename='img/VALORES/justicia.png') }}" alt="Justicia" style="width:60px;height:60px;object-fit:contain;">
+                    </div>
                     <div class="value-description">
                         Luchamos por un sistema justo que proteja los derechos de las mujeres.<br>
                         Buscamos reparar las desigualdades históricas y estructurales.<br>
@@ -2335,8 +2682,8 @@
             <h2>Nuestros Objetivos</h2>
             <div class="objectives-grid">
                 <div class="objective-card">
-                    <div class="obj-icon">
-                        <i class="fas fa-balance-scale balance-animation"></i>
+                    <div class="obj-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/balanza.png') }}" alt="Balanza" style="width:52px;height:52px;object-fit:contain;">
                     </div>
                     <div class="obj-content">
                         <h3>Igualdad de Género</h3>
@@ -2345,8 +2692,8 @@
                 </div>
                 
                 <div class="objective-card">
-                    <div class="obj-icon">
-                        <i class="fas fa-heart-pulse heartbeat-animation"></i>
+                    <div class="obj-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/corazon con pulso.png') }}" alt="Corazón con Pulso" style="width:52px;height:52px;object-fit:contain;">
                     </div>
                     <div class="obj-content">
                         <h3>Salud y Bienestar</h3>
@@ -2355,8 +2702,8 @@
                 </div>
                 
                 <div class="objective-card">
-                    <div class="obj-icon">
-                        <i class="fas fa-chart-line growth-animation"></i>
+                    <div class="obj-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/grafico creciente.png') }}" alt="Gráfico Creciente" style="width:52px;height:52px;object-fit:contain;">
                     </div>
                     <div class="obj-content">
                         <h3>Reducción de Desigualdades</h3>
@@ -2365,8 +2712,8 @@
                 </div>
                 
                 <div class="objective-card">
-                    <div class="obj-icon">
-                        <i class="fas fa-briefcase work-animation"></i>
+                    <div class="obj-icon icon-container">
+                        <img src="{{ url_for('static', filename='img/OTROS/maletin.png') }}" alt="Maletín" style="width:52px;height:52px;object-fit:contain;">
                     </div>
                     <div class="obj-content">
                         <h3>Trabajo Decente</h3>
@@ -2382,42 +2729,42 @@
             <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.8rem; text-align: center; color: var(--primary-color); margin-bottom: 3rem; letter-spacing: 2px;">Nuestros Proyectos</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800" alt="Albergue de Acogida">
+                    <img src="{{ url_for('static', filename='img/NUESTROS PROYECTOS/1.jpeg') }}" alt="albergue">
                     <div class="project-content">
                         <h3>Construcción de Albergue de Acogida</h3>
                         <p>Espacio seguro para mujeres en situación de vulnerabilidad.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800" alt="Asistencia Médica">
+                    <img src="{{ url_for('static', filename='img/NUESTROS PROYECTOS/2.jpeg') }}" alt="Asistencia Médica">
                     <div class="project-content">
                         <h3>Asistencia Médica y Psicológica</h3>
                         <p>Atención integral para la recuperación y sanación.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800" alt="Formación Técnica">
+                    <img src="{{ url_for('static', filename='img/NUESTROS PROYECTOS/3.jpg') }}" alt="Formación Técnica">
                     <div class="project-content">
                         <h3>Cursos de Formación Técnica</h3>
                         <p>Capacitación para el desarrollo profesional.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800" alt="Programa de Becas">
+                    <img src="{{ url_for('static', filename='img/NUESTROS PROYECTOS/4.jpeg') }}" alt="Programa de Becas">
                     <div class="project-content">
                         <h3>Programas de Becas</h3>
                         <p>Apoyo educativo para niñas y mujeres.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1590402494610-2c378a9114c6?auto=format&fit=crop&w=800" alt="Emprendimiento">
+                    <img src="{{ url_for('static', filename='img/NUESTROS PROYECTOS/5.jpeg') }}" alt="Emprendimiento">
                     <div class="project-content">
                         <h3>Programas de Emprendimiento</h3>
                         <p>Apoyo para el desarrollo empresarial.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=800" alt="Viviendas de Emergencia">
+                    <img src="{{ url_for('static', filename='img/NUESTROS PROYECTOS/6.png') }}" alt="Viviendas de Emergencia">
                     <div class="project-content">
                         <h3>Construcción de Viviendas de Emergencia</h3>
                         <p>Soluciones habitacionales temporales.</p>
@@ -2439,22 +2786,22 @@
                 <div class="social-grid">
                     <a href="https://wa.me/51975357193" target="_blank" class="social-item">
                         <img src="{{ url_for('static', filename='img/QR WASAP.png') }}" alt="WhatsApp QR" class="qr-code">
-                        <i class="fab fa-whatsapp fa-2x"></i>
+                        <img src="{{ url_for('static', filename='img/REDES SOCIALES/whatsapp.png') }}" alt="WhatsApp" style="width:32px;height:32px;object-fit:contain;">
                         <span>WhatsApp</span>
                     </a>
                     <a href="https://www.facebook.com/aprodmayo" target="_blank" class="social-item">
                         <img src="{{ url_for('static', filename='img/QR FACEBOOK.png') }}" alt="Facebook QR" class="qr-code">
-                        <i class="fab fa-facebook fa-2x"></i>
+                        <img src="{{ url_for('static', filename='img/REDES SOCIALES/facebook.png') }}" alt="Facebook" style="width:32px;height:32px;object-fit:contain;">
                         <span>Facebook</span>
                     </a>
                     <a href="https://www.instagram.com/aprodmayo2025/" target="_blank" class="social-item">
                         <img src="{{ url_for('static', filename='img/QR INSTAGRAM.png') }}" alt="Instagram QR" class="qr-code">
-                        <i class="fab fa-instagram fa-2x"></i>
+                        <img src="{{ url_for('static', filename='img/REDES SOCIALES/instagram.png') }}" alt="Instagram" style="width:32px;height:32px;object-fit:contain;">
                         <span>Instagram</span>
                     </a>
                     <a href="https://www.youtube.com/@aprodmayo_org" target="_blank" class="social-item">
                         <img src="{{ url_for('static', filename='img/QR YOUTUBE.png') }}" alt="YouTube QR" class="qr-code">
-                        <i class="fab fa-youtube fa-2x"></i>
+                        <img src="{{ url_for('static', filename='img/REDES SOCIALES/youtube.png') }}" alt="YouTube" style="width:32px;height:32px;object-fit:contain;">
                         <span>YouTube</span>
                     </a>
                 </div>
@@ -2463,7 +2810,7 @@
             <!-- Sección Ubicación -->
             <div class="footer-section">
                 <h2>
-                    <i class="fas fa-map-marker-alt"></i>
+                    <img src="{{ url_for('static', filename='img/OTROS/marcado-de-mapa.png') }}" alt="Ubicación" style="width:24px;height:24px;object-fit:contain;margin-right:10px;">
                     Nuestra Ubicación
                 </h2>
                 <p>
@@ -2472,7 +2819,7 @@
                     San Martín, Perú
                 </p>
                 <div class="contact-phone">
-                    <i class="fas fa-phone"></i>
+                    <img src="{{ url_for('static', filename='img/OTROS/telefono.png') }}" alt="Teléfono" style="width:20px;height:20px;object-fit:contain;">
                     +51 975 357 193
                 </div>
                 <div class="map-container">
@@ -2495,6 +2842,88 @@
             </div>
         </div>
     </footer>
+
+    <!-- Script: carrusel con fade (fundido cruzado) sin espacios -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const track = document.querySelector('.hero .slider-track');
+            const hero = document.querySelector('.hero');
+            const slides = Array.from(track.querySelectorAll('.slide'));
+            if (!track || !hero || slides.length === 0) return;
+
+            let currentIndex = 0;
+
+            // Función para ajustar las imágenes y el contenedor para mostrarlas completas
+            function adjustImageFits() {
+                slides.forEach(s => {
+                    const img = s.querySelector('img');
+                    if (!img) return;
+                    const applyFit = () => {
+                        // Mostrar imagen completa sin cortes
+                        img.style.objectFit = 'contain';
+                        img.style.objectPosition = 'center';
+                        img.style.backgroundColor = 'var(--light-bg)';
+                        img.style.width = '100vw';
+                        img.style.height = 'auto';
+                        img.style.maxHeight = '90vh';
+                        
+                        // Ajustar la altura del contenedor slide según la imagen
+                        if (img.naturalWidth && img.naturalHeight) {
+                            const aspectRatio = img.naturalHeight / img.naturalWidth;
+                            const viewportWidth = window.innerWidth;
+                            const calculatedHeight = viewportWidth * aspectRatio;
+                            const maxHeight = window.innerHeight * 0.9; // 90vh
+                            const finalHeight = Math.min(calculatedHeight, maxHeight);
+                            
+                            s.style.height = finalHeight + 'px';
+                            track.style.height = finalHeight + 'px';
+                            hero.style.height = finalHeight + 'px';
+                        }
+                    };
+
+                    if (img.complete && img.naturalWidth) applyFit();
+                    else img.addEventListener('load', applyFit);
+                });
+            }
+
+            // Función para mostrar una slide específica (fade transition)
+            function showSlide(index) {
+                currentIndex = index;
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+            }
+
+            // Inicializar - mostrar la primera slide
+            showSlide(0);
+            adjustImageFits();
+
+            // Auto-rotación con fade
+            function nextSlide() {
+                const nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            // Intervalo de rotación: 5 segundos por imagen (más tiempo para apreciar cada foto)
+            let autoRotate = setInterval(nextSlide, 5000);
+
+            // Pausa al hover
+            hero.addEventListener('mouseenter', () => {
+                clearInterval(autoRotate);
+            });
+            
+            hero.addEventListener('mouseleave', () => {
+                autoRotate = setInterval(nextSlide, 5000);
+            });
+
+            // Ajustar en resize
+            let resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(adjustImageFits, 150);
+            });
+        });
+    </script>
 
     <!-- Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
